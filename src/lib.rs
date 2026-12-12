@@ -1,10 +1,13 @@
 //! Engine de planilhas do Joaju sobre o IronCalc com locale pt.
 //!
-//! Marco 1 da SPEC-002 do ecossistema de arquivos Tulipa: abrir XLSX,
-//! ler células e valores calculados, editar e salvar XLSX, sem
-//! interface. A grade interativa é do Mandu (marco 2), que consome
-//! esta crate direto; a renderização estática de planilha embutida é
-//! do Joaju (marco 5).
+//! Marcos 1, 3 e 4 da SPEC-002 do ecossistema de arquivos Tulipa, na
+//! parte da crate: abrir XLSX, ler células e valores calculados, editar
+//! e salvar XLSX; CSV com schema sidecar e validação localizada
+//! (joaju#98); migração do Google Sheets com conferência de valores
+//! (joaju#99). Sem interface: a grade interativa é do Mandu (marco 2,
+//! que consome esta crate direto e desenha a lista suspensa a partir do
+//! vocabulário do schema); a renderização estática de planilha embutida
+//! é do Joaju (marco 5).
 //!
 //! Locale pt por padrão: decimal com vírgula, separador de argumentos
 //! `;` e agrupamento de milhares na exibição. Nomes de função seguem
@@ -31,6 +34,10 @@ use std::path::Path;
 
 use ironcalc_base::cell::CellValue;
 
+mod csv_schema;
+
+pub use csv_schema::{ColunaSchema, DiferencaCsv, ErroValidacao, Esquema, TabelaCsv, TipoColuna};
+
 /// `UserModel` do IronCalc, re-exportado para a grade do Mandu
 /// (marco 2) usar o mesmo tipo sem depender do IronCalc direto.
 pub use ironcalc_base::UserModel;
@@ -51,6 +58,10 @@ pub enum Erro {
     IronCalc(String),
     /// Erro de leitura/escrita de arquivo.
     Io(std::io::Error),
+    /// Erro de parse de CSV.
+    Csv(String),
+    /// Erro no schema sidecar (`nome.schema.toml`).
+    Schema(String),
 }
 
 impl fmt::Display for Erro {
@@ -58,6 +69,8 @@ impl fmt::Display for Erro {
         match self {
             Erro::IronCalc(msg) => write!(f, "erro do IronCalc: {msg}"),
             Erro::Io(e) => write!(f, "erro de arquivo: {e}"),
+            Erro::Csv(msg) => write!(f, "erro de CSV: {msg}"),
+            Erro::Schema(msg) => write!(f, "erro no schema: {msg}"),
         }
     }
 }
@@ -65,7 +78,7 @@ impl fmt::Display for Erro {
 impl std::error::Error for Erro {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
-            Erro::IronCalc(_) => None,
+            Erro::IronCalc(_) | Erro::Csv(_) | Erro::Schema(_) => None,
             Erro::Io(e) => Some(e),
         }
     }
