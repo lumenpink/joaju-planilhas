@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-dev.3 — 2026-12-12
+
+- Render HTML estático e CLI (joaju-planilhas#6, para o fuxico#67):
+  `renderizar_html` com abas visíveis, valores calculados formatados
+  pt-BR agrupados, escape de todo conteúdo e limites de
+  linhas/colunas com aviso de truncamento; binário
+  `joaju-planilhas render` lê XLSX do stdin/arquivo e escreve o
+  fragmento HTML, para a borda do Fuxico exibir planilha
+  compartilhada sem baixar.
+
 ## 0.1.0-dev.2 — 2026-12-12
 
 - CSV com schema sidecar (joaju#98): abrir CSV (delimitador detectado),
