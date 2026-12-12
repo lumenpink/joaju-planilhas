@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.0-dev.2 — 2026-12-12
+
+- CSV com schema sidecar (joaju#98): abrir CSV (delimitador detectado),
+  `nome.schema.toml` opcional com colunas/tipos/vocabulário, validação
+  com erros localizados por célula, checagem de valor avulso para a
+  grade, salvar CSV limpo com diff legível e conversão para `Planilha`.
+  Validação de dados no XLSX segue limitação aceita do IronCalc.
+- Migração do Google Sheets (joaju#99): nome de aba inválido no Excel
+  convertido (`12/26` → `12-26`, com mapa), referências ao nome velho
+  reescritas, ranges abertos (`B2:B`) e além dos dados limitados ao
+  tamanho real da aba, conferência de valores calculados contra
+  esperados e abertura sem avaliar para não travar em range gigante.
+
 ## 0.1.0-dev.1 — 2026-12-12
 
 - Marco 1 da SPEC-002: crate mínima sobre IronCalc 0.9.1-pt.1 do

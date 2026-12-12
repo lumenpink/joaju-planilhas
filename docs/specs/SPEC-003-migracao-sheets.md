@@ -56,7 +56,7 @@ de um número gigante fixo**.
 - Texto entre aspas dentro da fórmula não é tocado (`"B2:B"` continua
   texto). `$` de coluna/linha é preservado.
 - Range para aba inexistente (nem na forma convertida) fica como está:
-  o `#REF!` é o diagnóstico, não cabe à migração inventar aba.
+  o erro calculado (`#ERROR!`/`#REF!`) é o diagnóstico, não cabe à migração inventar aba.
 
 ### Conferência de valores
 

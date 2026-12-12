@@ -35,8 +35,13 @@ use std::path::Path;
 use ironcalc_base::cell::CellValue;
 
 mod csv_schema;
+mod migracao;
 
 pub use csv_schema::{ColunaSchema, DiferencaCsv, ErroValidacao, Esquema, TabelaCsv, TipoColuna};
+pub use migracao::{
+    nome_aba_excel, Divergencia, ReescritaFormula, RelatorioConferencia, RelatorioMigracao,
+    ValorEsperado,
+};
 
 /// `UserModel` do IronCalc, re-exportado para a grade do Mandu
 /// (marco 2) usar o mesmo tipo sem depender do IronCalc direto.
@@ -178,9 +183,16 @@ impl Planilha {
     pub fn abrir_xlsx_bytes(bytes: &[u8], nome: &str) -> Result<Self, Erro> {
         let model = ironcalc::import::load_from_xlsx_bytes(bytes, nome, LOCALE, FUSO, IDIOMA)
             .map_err(|e| Erro::IronCalc(e.to_string()))?;
-        let mut inner = UserModel::from_model(model);
-        inner.evaluate();
-        Ok(Self { inner })
+        let mut planilha = Self::de_modelo(model);
+        planilha.avaliar();
+        Ok(planilha)
+    }
+
+    /// Planilha a partir do modelo do IronCalc, sem avaliar.
+    pub(crate) fn de_modelo(model: ironcalc_base::Model<'static>) -> Self {
+        Self {
+            inner: UserModel::from_model(model),
+        }
     }
 
     /// Abre um XLSX de um caminho. O nome da planilha é o nome do

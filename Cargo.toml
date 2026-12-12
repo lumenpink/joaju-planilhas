@@ -1,8 +1,8 @@
 [package]
 name = "joaju-planilhas"
-version = "0.1.0-dev.1"
+version = "0.1.0-dev.2"
 edition = "2021"
-description = "Engine de planilhas do Joaju sobre IronCalc (locale pt): abrir, ler valores calculados e salvar XLSX"
+description = "Engine de planilhas do Joaju sobre IronCalc (locale pt): XLSX, CSV com schema sidecar e migracao do Sheets"
 license = "Apache-2.0"
 repository = "https://gambi.2lp.in/lumen/joaju-planilhas"
 readme = "README.md"

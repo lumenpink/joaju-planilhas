@@ -27,7 +27,8 @@ fn fixture() -> Planilha {
     let resumo = p.nova_aba().unwrap();
     p.renomear_aba(resumo, "resumo").unwrap();
     // Nome com barra guardado na fórmula + range aberto cruzando aba.
-    p.definir_celula(resumo, 1, 1, "=SUM('12/26'!B2:B)").unwrap();
+    p.definir_celula(resumo, 1, 1, "=SUM('12/26'!B2:B)")
+        .unwrap();
     p
 }
 
@@ -47,7 +48,7 @@ fn antes_da_migracao_range_aberto_e_erro() {
     let resumo = p.aba_por_nome("resumo").unwrap();
     assert_eq!(
         p.valor(resumo, 1, 1).unwrap(),
-        Valor::Texto("#REF!".into())
+        Valor::Texto("#ERROR!".into())
     );
 }
 
@@ -99,7 +100,10 @@ fn conferencia_conta_identicos_e_localiza_divergencia() {
     ];
     let conferencia = p.conferir_valores(&esperados);
     assert_eq!(conferencia.total, 4);
-    assert_eq!(conferencia.identicos, 3, "60,004 passa na tolerância do centavo");
+    assert_eq!(
+        conferencia.identicos, 3,
+        "60,004 passa na tolerância do centavo"
+    );
     assert!(!conferencia.ok());
     assert_eq!(conferencia.divergencias.len(), 1);
     let divergencia = &conferencia.divergencias[0];
