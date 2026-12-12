@@ -1,7 +1,9 @@
 # joaju-planilhas
 
 Engine de planilhas do Joaju sobre o IronCalc com locale pt: abrir
-XLSX, ler células e valores calculados, editar e salvar XLSX. Sem
+XLSX, ler células e valores calculados, editar e salvar XLSX; CSV com
+schema sidecar e validação; migração do Google Sheets com conferência
+de valores. Sem
 interface — a grade interativa vive no Mandu, a renderização estática
 de planilha embutida vive no Joaju (SPEC-002/ADR-005 do ecossistema de
 arquivos Tulipa).
@@ -11,7 +13,7 @@ oficial:
 
 ```toml
 [dependencies]
-joaju-planilhas = { version = "=0.1.0-dev.1", registry = "lumen" }
+joaju-planilhas = { version = "=0.1.0-dev.2", registry = "lumen" }
 ```
 
 ```rust
@@ -33,9 +35,27 @@ de função em inglês (`SUM`, `SUMIF`, `IF`) por enquanto: a
 o formato de depósito; fórmulas e múltiplas abas são preservadas na
 ida e volta.
 
-Marco 1 entregue: crate mínima XLSX. Próximos marcos (grade no Mandu,
-CSV com esquema, migração do Sheets, bloco embutido) estão na SPEC-002
-do ecossistema; a spec deste marco é
-`docs/specs/SPEC-001-marco1-crate-minima.md`.
+Marcos entregues na crate: 1 (XLSX mínimo), 3 na parte da crate (CSV
+com schema sidecar `nome.schema.toml`: colunas, tipos e vocabulário
+virando validação localizada por célula e checagem de valor avulso
+para a grade desenhar a lista suspensa; salvar CSV limpo com diff
+legível) e 4 na parte da crate (migração do Sheets: `12/26` → `12-26`
+com mapa, ranges abertos `B2:B` limitados ao tamanho real da aba,
+conferência de valores contra esperados). Próximos marcos (grade no
+Mandu, bloco embutido) estão na SPEC-002 do ecossistema; as specs
+desta crate são `docs/specs/SPEC-001` a `SPEC-003`.
+
+```rust
+use joaju_planilhas::{Esquema, TabelaCsv};
+
+let esquema = Esquema::de_toml(
+    "[[coluna]]\nnome = \"sexo\"\ntipo = \"vocabulario\"\nvalores = [\"M\", \"F\"]\n",
+)?;
+let tabela = TabelaCsv::abrir_csv_texto("sexo\nX\n")?;
+let erros = tabela.validar(&esquema);
+assert_eq!(erros.len(), 1);
+assert_eq!((erros[0].linha, erros[0].coluna), (2, 1));
+# Ok::<(), joaju_planilhas::Erro>(())
+```
 
 Licença Apache-2.0.
