@@ -1,0 +1,5 @@
+primary_forge_type = "forgejo"
+primary_forge_domain = "gambi.2lp.in"
+codeberg_owner = lumenpink
+codeberg_repo = joaju-planilhas
+agent_var_lang = portuguese
