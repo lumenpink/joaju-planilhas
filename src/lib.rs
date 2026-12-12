@@ -36,12 +36,14 @@ use ironcalc_base::cell::CellValue;
 
 mod csv_schema;
 mod migracao;
+mod render_html;
 
 pub use csv_schema::{ColunaSchema, DiferencaCsv, ErroValidacao, Esquema, TabelaCsv, TipoColuna};
 pub use migracao::{
     nome_aba_excel, Divergencia, ReescritaFormula, RelatorioConferencia, RelatorioMigracao,
     ValorEsperado,
 };
+pub use render_html::{renderizar_html, LimitesRender};
 
 /// `UserModel` do IronCalc, re-exportado para a grade do Mandu
 /// (marco 2) usar o mesmo tipo sem depender do IronCalc direto.

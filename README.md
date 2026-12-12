@@ -13,7 +13,7 @@ oficial:
 
 ```toml
 [dependencies]
-joaju-planilhas = { version = "=0.1.0-dev.2", registry = "lumen" }
+joaju-planilhas = { version = "=0.1.0-dev.3", registry = "lumen" }
 ```
 
 ```rust
@@ -34,6 +34,10 @@ de função em inglês (`SUM`, `SUMIF`, `IF`) por enquanto: a
 `0.9.1-pt.1` traz o locale pt, ainda não o idioma pt. XLSX é
 o formato de depósito; fórmulas e múltiplas abas são preservadas na
 ida e volta.
+
+Render estático para a borda (fuxico#67): `renderizar_html` na
+biblioteca e o binário `joaju-planilhas render` (XLSX por stdin ou
+arquivo, fragmento HTML escapado e truncado com aviso no stdout).
 
 Marcos entregues na crate: 1 (XLSX mínimo), 3 na parte da crate (CSV
 com schema sidecar `nome.schema.toml`: colunas, tipos e vocabulário

@@ -12,7 +12,8 @@ fn fixture() -> Planilha {
     p.renomear_aba(0, "dezembro").unwrap();
     p.definir_celula(0, 1, 1, "item").unwrap();
     p.definir_celula(0, 1, 2, "valor").unwrap();
-    p.definir_celula(0, 2, 1, "<script>alert(1)</script>").unwrap();
+    p.definir_celula(0, 2, 1, "<script>alert(1)</script>")
+        .unwrap();
     p.definir_celula(0, 2, 2, "1.655,35").unwrap();
     p.definir_celula(0, 3, 1, "beta & \"cia\"").unwrap();
     p.definir_celula(0, 3, 2, "844,65").unwrap();
@@ -75,7 +76,11 @@ fn cli_render_le_xlsx_do_stdin() {
         .unwrap();
     filho.stdin.take().unwrap().write_all(&bytes).unwrap();
     let saida = filho.wait_with_output().unwrap();
-    assert!(saida.status.success(), "{:?}", String::from_utf8_lossy(&saida.stderr));
+    assert!(
+        saida.status.success(),
+        "{:?}",
+        String::from_utf8_lossy(&saida.stderr)
+    );
     let html = String::from_utf8(saida.stdout).unwrap();
     assert!(html.contains("2.500,00"), "{html}");
     assert!(!html.contains("<script>"), "{html}");
@@ -90,7 +95,12 @@ fn cli_render_recusa_lixo_com_erro() {
         .stderr(Stdio::piped())
         .spawn()
         .unwrap();
-    filho.stdin.take().unwrap().write_all(b"isto nao e xlsx").unwrap();
+    filho
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(b"isto nao e xlsx")
+        .unwrap();
     let saida = filho.wait_with_output().unwrap();
     assert!(!saida.status.success());
     assert!(saida.stdout.is_empty());
