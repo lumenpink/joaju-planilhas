@@ -1,0 +1,100 @@
+name: CI, Quality & GitOps Cascade
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check-and-test:
+    name: "Rust — Checks, Tests & Quality Gates"
+    runs-on: ubuntu-latest
+    container:
+      image: gambi.2lp.in/lumen/gost-ci-cross:latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Setup Rust Toolchain"
+        run: |
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+            echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+          fi
+          rustup component add rustfmt clippy 2>/dev/null || true
+
+      - name: "Configure Cargo Registries"
+        run: |
+          mkdir -p "$HOME/.cargo"
+          printf '[registries.lumen]\nindex = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"\n' > "$HOME/.cargo/config.toml"
+          TOKEN="${{ secrets.REGISTRY_TOKEN || secrets.GAMBI_2LP_IN_TOKEN || secrets.LUMEN_REGISTRY_TOKEN || secrets.FORGEJO_TOKEN }}"
+          if [ -n "$TOKEN" ]; then
+            printf '[registries.lumen]\ntoken = "Bearer %s"\n' "$TOKEN" > "$HOME/.cargo/credentials.toml"
+          fi
+
+      - name: "Format Check"
+        run: cargo fmt --check
+
+      - name: "Clippy Check (Zero Warnings)"
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: "Run Unit & Integration Tests"
+        run: cargo test
+
+      - name: "Audit GitOps Cascade Integration"
+        run: bash tests/audit_gitops_cascade.sh
+
+      - name: "CCCP Quality Audit"
+        run: |
+          if command -v cccp >/dev/null 2>&1; then
+            if [ "$(git rev-parse --abbrev-ref HEAD)" = "HEAD" ]; then
+              git checkout -B "${GITHUB_BASE_REF:-main}"
+            fi
+            cccp check --strict
+          fi
+
+  publish-and-cascade:
+    name: "Publish Canonical Crate & Cascade Downstream"
+    runs-on: ubuntu-latest
+    container:
+      image: gambi.2lp.in/lumen/gost-ci-cross:latest
+    needs: [check-and-test]
+    if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+
+      - name: "Configure Cargo Credentials"
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN || secrets.GAMBI_2LP_IN_TOKEN || secrets.LUMEN_REGISTRY_TOKEN || secrets.FORGEJO_TOKEN }}
+        run: |
+          mkdir -p "$HOME/.cargo"
+          printf '[registries.lumen]\nindex = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"\n' > "$HOME/.cargo/config.toml"
+          TOKEN="${REGISTRY_TOKEN}"
+          if [ -n "$TOKEN" ]; then
+            printf '[registries.lumen]\ntoken = "Bearer %s"\n' "$TOKEN" > "$HOME/.cargo/credentials.toml"
+          fi
+
+      - name: "Publish Crate to Lumen Registry"
+        run: |
+          cargo publish --registry lumen --allow-dirty || echo "::warning::Versao ja publicada ou falha tolerada no registry."
+
+      - name: "Notify Kombinat Daemon of Release Cascade"
+        run: |
+          VERSION=$(cargo metadata --no-deps --format-version 1 | python3 -c "import sys, json; print(json.load(sys.stdin)['packages'][0]['version'])")
+          curl -s -X POST http://127.0.0.1:4040/api/cascade/dispatch \
+            -H "Content-Type: application/json" \
+            -d "{\"package\": \"joaju-planilhas\", \"version\": \"${VERSION}\"}" || \
+          curl -s -X POST http://172.17.0.1:4040/api/cascade/dispatch \
+            -H "Content-Type: application/json" \
+            -d "{\"package\": \"joaju-planilhas\", \"version\": \"${VERSION}\"}" || \
+          echo "::warning::Falha ao notificar Kombinat daemon."
