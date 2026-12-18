@@ -17,7 +17,7 @@ jobs:
     name: "Rust — Checks, Tests & Quality Gates"
     runs-on: ubuntu-latest
     container:
-      image: gambi.2lp.in/lumen/gost-ci-cross:latest
+      image: ghcr.io/lumenpink/gost-ci-cross:latest
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v4
@@ -66,7 +66,7 @@ jobs:
     name: "Publish Canonical Crate & Cascade Downstream"
     runs-on: ubuntu-latest
     container:
-      image: gambi.2lp.in/lumen/gost-ci-cross:latest
+      image: ghcr.io/lumenpink/gost-ci-cross:latest
     needs: [check-and-test]
     if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     steps:
