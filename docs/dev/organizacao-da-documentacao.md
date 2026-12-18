@@ -44,3 +44,13 @@ Referências internas no README e nos comentários de código passam a
 apontar para os novos caminhos. Referências às specs do ecossistema
 Tulipa (SPEC-002/ADR-005/DISC-003, que moram fora deste repo) não
 mudam.
+
+## Estado após a migração (ticket #11)
+
+- `cccp check --strict`: 35/35 regras conformes, 0 warnings,
+  0 falhas (antes: 4 falhas de anatomia e 2 warnings).
+- Higiene (fase 8): `cargo fmt --check` e
+  `cargo clippy --all-targets -- -D warnings` limpos.
+- Mutação do diff (fase 7): `cargo mutants --in-diff` sobre o diff
+  da branch não gerou mutantes — as únicas alterações em `src/` são
+  comentários de documentação; nenhum mutante sobrevivente.
