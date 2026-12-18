@@ -1,0 +1,88 @@
+# Espelho de checks pro GitHub Actions.
+# Contrato: docs/ci-e-espelho-github.md
+# Canonico (Gambi): .forgejo/workflows/ci.yml — este arquivo espelha
+# SOMENTE os passos de verificacao do job `check-and-test` de la, na
+# mesma imagem hermetica publicada no GHCR. O job de publicacao do
+# canonico (crate no registro interno + notificacao da cascata, com
+# credencial da fabrica) nao roda aqui: publicacao continua
+# exclusiva de casa.
+# Sem segredos neste arquivo: o registro da fabrica resolve por
+# leitura publica, sem token.
+name: CI (checks)
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check-and-test:
+    name: "Rust — Checks, Tests & Quality Gates"
+    # Guarda: se a Forgejo ler este arquivo pelo fallback, o job e pulado.
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/lumenpink/gost-ci-cross:latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Passo so do espelho (contrato, ticket #9): em job de conteiner o
+      # safe.directory que o checkout registra vale so pra HOME temporaria
+      # dele; sem registrar de novo, o git do conteiner recusa o workspace
+      # por dubious ownership.
+      - name: "Registrar workspace como safe.directory"
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: "Setup Rust Toolchain"
+        run: |
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+            echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+          fi
+          rustup component add rustfmt clippy 2>/dev/null || true
+
+      # Como o passo do canonico, mas sem token (leitura publica) e
+      # gravando nos dois lugares: em job de conteiner no GitHub o
+      # cargo le o CARGO_HOME da imagem, nao o $HOME temporario
+      # (licao do quati#26).
+      - name: "Configure Cargo Registries"
+        run: |
+          CFG='[registries.lumen]
+          index = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"'
+          mkdir -p "$HOME/.cargo"
+          printf '%s\n' "$CFG" > "$HOME/.cargo/config.toml"
+          if [ -n "${CARGO_HOME:-}" ]; then
+            mkdir -p "$CARGO_HOME"
+            printf '%s\n' "$CFG" > "$CARGO_HOME/config.toml"
+          fi
+
+      - name: "Format Check"
+        run: cargo fmt --check
+
+      - name: "Clippy Check (Zero Warnings)"
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: "Run Unit & Integration Tests"
+        run: cargo test
+
+      - name: "Audit GitOps Cascade Integration"
+        run: bash tests/audit_gitops_cascade.sh
+
+      - name: "CCCP Quality Audit"
+        run: |
+          if command -v cccp >/dev/null 2>&1; then
+            if [ "$(git rev-parse --abbrev-ref HEAD)" = "HEAD" ]; then
+              git checkout -B "${GITHUB_BASE_REF:-main}"
+            fi
+            cccp check --strict
+          fi
