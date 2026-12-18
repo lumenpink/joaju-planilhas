@@ -1,8 +1,10 @@
-# SPEC-002 — CSV com schema sidecar e validação (marco 3, parte da crate)
+# CSV com schema sidecar e validação (marco 3, parte da crate)
 
 - Status: implementada nesta entrega (ticket #3, guarda-chuva lumen/joaju#98)
 - Data: 2026-12-12
 - Origem: SPEC-002 seção 5 e DISC-003 do ecossistema de arquivos Tulipa
+- Documento vivo migrado de `docs/specs/SPEC-002-csv-schema-sidecar.md`
+  no ticket #11 (GOSPLAN-005); conteúdo preservado.
 
 ## Objetivo
 
@@ -10,7 +12,7 @@ CSV é a fonte dos geradores (pedigree, tabelas): grade em modo CSV, sem
 fórmula, salvando CSV limpo com diff legível. O schema opcional ao lado
 declara colunas, tipos e vocabulário permitido e vira checagem na
 digitação e lista suspensa **na grade** — a grade é do Mandu e está
-bloqueada aguardando autorização da Lumen. Esta spec entrega a metade
+bloqueada aguardando autorização da Lumen. Este documento entrega a metade
 da crate: abrir CSV, validar contra o schema com erros localizados por
 célula, checar valor avulso (o que a grade chama a cada digitação e de
 onde sai o vocabulário da lista suspensa) e salvar limpo com diff.

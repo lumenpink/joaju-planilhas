@@ -1,4 +1,4 @@
-//! CLI mínimo da engine de planilhas (SPEC-004): render estático
+//! CLI mínimo da engine de planilhas (docs/dev/render-html-e-cli.md): render estático
 //! para a borda do Fuxico (fuxico#67).
 //!
 //! `joaju-planilhas render [--max-linhas N] [--max-colunas N] [arquivo.xlsx|-]`

@@ -46,8 +46,8 @@ para a grade desenhar a lista suspensa; salvar CSV limpo com diff
 legível) e 4 na parte da crate (migração do Sheets: `12/26` → `12-26`
 com mapa, ranges abertos `B2:B` limitados ao tamanho real da aba,
 conferência de valores contra esperados). Próximos marcos (grade no
-Mandu, bloco embutido) estão na SPEC-002 do ecossistema; as specs
-desta crate são `docs/specs/SPEC-001` a `SPEC-003`.
+Mandu, bloco embutido) estão na SPEC-002 do ecossistema; os contratos
+desta crate são os documentos de marco em `docs/dev/`.
 
 ```rust
 use joaju_planilhas::{Esquema, TabelaCsv};

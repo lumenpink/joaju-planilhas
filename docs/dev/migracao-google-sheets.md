@@ -1,8 +1,10 @@
-# SPEC-003 — Migração do Google Sheets (marco 4, parte da crate)
+# Migração do Google Sheets (marco 4, parte da crate)
 
 - Status: implementada nesta entrega (ticket #4, guarda-chuva lumen/joaju#99)
 - Data: 2026-12-12
 - Origem: SPEC-002 seção 6 e DISC-003 do ecossistema de arquivos Tulipa
+- Documento vivo migrado de `docs/specs/SPEC-003-migracao-sheets.md`
+  no ticket #11 (GOSPLAN-005); conteúdo preservado.
 
 ## Objetivo
 

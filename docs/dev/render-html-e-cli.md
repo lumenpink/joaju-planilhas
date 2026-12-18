@@ -1,10 +1,12 @@
-# SPEC-004 — Render HTML estático e CLI para a borda
+# Render HTML estático e CLI para a borda
 
 - Status: implementada nesta entrega (ticket #6, guarda-chuva
   lumen/fuxico#67)
 - Data: 2026-12-12
 - Origem: DISC-003 item 4 e decisão da Lumen de 2026-12-12 — planilha
   compartilhada com render na borda e download, como os Markdown.
+- Documento vivo migrado de `docs/specs/SPEC-004-render-html-cli.md`
+  no ticket #11 (GOSPLAN-005); conteúdo preservado.
 
 ## Por que CLI, e não o serviço Joaju
 

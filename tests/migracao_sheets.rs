@@ -1,4 +1,4 @@
-//! Marco 4, parte da crate (SPEC-003): migração do Sheets com fixture
+//! Marco 4, parte da crate (docs/dev/migracao-google-sheets.md): migração do Sheets com fixture
 //! anonimizada reproduzindo aba com barra e range aberto, sem dado real.
 
 use joaju_planilhas::{nome_aba_excel, Planilha, Valor, ValorEsperado};
