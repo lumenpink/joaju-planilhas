@@ -1,4 +1,4 @@
-//! Marco 3, parte da crate (SPEC-002): CSV com schema sidecar,
+//! Marco 3, parte da crate (docs/dev/csv-schema-sidecar.md): CSV com schema sidecar,
 //! validação localizada, salvar limpo com diff. Fixture anonimizada
 //! no espírito do heredograma (sexo/afetado), sem dado real.
 

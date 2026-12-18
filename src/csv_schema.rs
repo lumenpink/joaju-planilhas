@@ -1,4 +1,4 @@
-//! CSV com schema sidecar (SPEC-002 desta crate, joaju#98): abrir CSV,
+//! CSV com schema sidecar (docs/dev/csv-schema-sidecar.md, joaju#98): abrir CSV,
 //! validar contra `nome.schema.toml` com erros localizados por célula,
 //! checar valor avulso para a grade e salvar CSV limpo com diff legível.
 //!
@@ -112,7 +112,8 @@ pub struct Esquema {
 }
 
 impl Esquema {
-    /// Parseia o schema do texto TOML (subconjunto da SPEC-002).
+    /// Parseia o schema do texto TOML (subconjunto do contrato em
+    /// docs/dev/csv-schema-sidecar.md).
     pub fn de_toml(texto: &str) -> Result<Self, Erro> {
         let mut gerador = None;
         let mut cabecalho = true;

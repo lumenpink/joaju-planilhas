@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-dev.4 — 2026-12-18
+
+- Adequação da anatomia GOST (joaju-planilhas#11): `.gost/` adotado
+  pelo rito (profile.toml SSOT Lilya 2.4.0, GOST.md, rules.toml,
+  metadata.json, delivery.toml) e GOSTVER legado aposentado; `site/`
+  criado no padrão da casa com banner institucional; specs de marco
+  migradas de `docs/specs/` para `docs/dev/` com conteúdo preservado
+  (GOSPLAN-005) e referências internas atualizadas. Sem mudança de
+  comportamento da crate; `cccp check --strict` limpo (35/35).
+
 ## 0.1.0-dev.3 — 2026-12-12
 
 - Render HTML estático e CLI (joaju-planilhas#6, para o fuxico#67):

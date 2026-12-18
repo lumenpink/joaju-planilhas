@@ -1,4 +1,4 @@
-//! Marco 1 (SPEC-001): fixture XLSX anonimizada gerada em teste,
+//! Marco 1 (docs/dev/marco1-crate-minima-xlsx.md): fixture XLSX anonimizada gerada em teste,
 //! sem nenhum dado real. Valores pt-BR, SUMIF/IF, ida e volta.
 
 use joaju_planilhas::{Planilha, Valor};
