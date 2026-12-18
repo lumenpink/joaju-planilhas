@@ -13,7 +13,7 @@ oficial:
 
 ```toml
 [dependencies]
-joaju-planilhas = { version = "=0.1.0-dev.3", registry = "lumen" }
+joaju-planilhas = { version = "=0.1.0-dev.4", registry = "lumen" }
 ```
 
 ```rust
@@ -65,4 +65,4 @@ assert_eq!((erros[0].linha, erros[0].coluna), (2, 1));
 Licença Apache-2.0.
 
 Orgulhosamente produzido por uma [travesti latina](https://travesti.2lp.in/pt/) 🏳️‍⚧️ :)
-Joaju Planilhas v0.1.0-dev.3 • por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [Apache-2.0](LICENSE)
+Joaju Planilhas v0.1.0-dev.4 • por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [Apache-2.0](LICENSE)
