@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joaju Planilhas — Engine de planilhas do Joaju sobre IronCalc</title>
+  <meta name="description" content="Engine de planilhas do Joaju sobre o IronCalc com locale pt: XLSX, CSV com schema sidecar e migração do Google Sheets. Sem interface.">
+  <meta name="theme-color" content="#0e0e11">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joaju Planilhas — Engine de planilhas do Joaju sobre IronCalc">
+  <meta property="og:description" content="XLSX, CSV com schema e migração do Sheets, com locale pt e sem interface.">
+  <meta property="og:site_name" content="Joaju Planilhas">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="assets/favicon.svg" alt="Ícone do Joaju Planilhas">
+      <div>
+        <h1>Joaju Planilhas</h1>
+        <span class="tagline">XLSX, CSV com schema e migração do Sheets, sem interface</span>
+      </div>
+    </div>
+    <p class="lead">Engine de planilhas do Joaju sobre o IronCalc com locale pt: abrir XLSX, ler células e valores calculados, editar e salvar XLSX; CSV com schema sidecar e validação; migração do Google Sheets com conferência de valores.</p>
+
+    <div class="badges">
+      <span class="badge badge-accent">Engine de Planilhas</span>
+      <span class="badge">XLSX</span>
+      <span class="badge">CSV com Schema</span>
+      <span class="badge">Locale pt</span>
+      <span class="badge">Rust</span>
+      <span class="badge">Sem Interface</span>
+    </div>
+
+    <div class="cta-group">
+      <a href="https://gambi.2lp.in/lumen/joaju-planilhas" class="btn btn-primary" target="_blank" rel="noopener">Repositório Fonte</a>
+      <a href="https://gambi.2lp.in/lumen/joaju-planilhas/src/branch/main/docs/dev" class="btn btn-secondary" target="_blank" rel="noopener">Documentação</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>O que a engine faz</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>XLSX com locale pt</h3>
+          <p>Abre, edita e salva XLSX sobre o IronCalc: decimal com vírgula, separador de argumentos <code>;</code> e agrupamento de milhares na exibição. Fórmulas e múltiplas abas preservadas na ida e volta.</p>
+        </div>
+        <div class="card">
+          <h3>CSV com schema sidecar</h3>
+          <p>Um <code>nome.schema.toml</code> ao lado do CSV declara colunas, tipos e vocabulário: vira validação localizada por célula e salvar limpo com diff legível.</p>
+        </div>
+        <div class="card">
+          <h3>Migração do Google Sheets</h3>
+          <p>Converte nomes de aba, limita ranges abertos ao tamanho real da aba e confere os valores calculados contra os esperados antes de dar a migração por feita.</p>
+        </div>
+        <div class="card">
+          <h3>Render HTML e CLI</h3>
+          <p>Render estático de planilha em fragmento HTML escapado e truncado com aviso, e o binário <code>joaju-planilhas render</code> para a borda (Fuxico) chamar como processo externo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Como usar</h2>
+      <p>A crate é publicada somente no registro local da Gambi, nunca no crates.io oficial:</p>
+      <pre><code>[dependencies]
+joaju-planilhas = { version = "=0.1.0-dev.4", registry = "lumen" }</code></pre>
+      <pre><code>use joaju_planilhas::{Planilha, Valor};
+
+let mut planilha = Planilha::nova("contas")?;
+planilha.definir_celula(0, 1, 1, "1.655,35")?;
+planilha.definir_celula(0, 2, 1, "344,65")?;
+planilha.definir_celula(0, 3, 1, "=SUM(A1:A2)")?;
+assert_eq!(planilha.valor(0, 3, 1)?, Valor::Numero(2000.0));
+let bytes = planilha.salvar_xlsx_bytes()?;</code></pre>
+      <p>A grade interativa vive no Mandu; a renderização estática de planilha embutida vive no Joaju. Os contratos e decisões da crate moram em <code>docs/dev/</code> no repositório.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Joaju Planilhas &bull; Engine de planilhas do ecossistema Joaju/Tulipa &bull; Licença Apache-2.0</p>
+    <p style="margin-top: 6px;"><a href="https://gambi.2lp.in/lumen/joaju-planilhas">gambi.2lp.in/lumen/joaju-planilhas</a></p>
+  </footer>
+</body>
+</html>

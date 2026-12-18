@@ -1,6 +1,6 @@
 [package]
 name = "joaju-planilhas"
-version = "0.1.0-dev.3"
+version = "0.1.0-dev.4"
 edition = "2021"
 description = "Engine de planilhas do Joaju sobre IronCalc (locale pt): XLSX, CSV com schema sidecar e migracao do Sheets"
 license = "Apache-2.0"

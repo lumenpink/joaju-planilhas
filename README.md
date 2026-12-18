@@ -13,7 +13,7 @@ oficial:
 
 ```toml
 [dependencies]
-joaju-planilhas = { version = "=0.1.0-dev.3", registry = "lumen" }
+joaju-planilhas = { version = "=0.1.0-dev.4", registry = "lumen" }
 ```
 
 ```rust
@@ -46,8 +46,8 @@ para a grade desenhar a lista suspensa; salvar CSV limpo com diff
 legível) e 4 na parte da crate (migração do Sheets: `12/26` → `12-26`
 com mapa, ranges abertos `B2:B` limitados ao tamanho real da aba,
 conferência de valores contra esperados). Próximos marcos (grade no
-Mandu, bloco embutido) estão na SPEC-002 do ecossistema; as specs
-desta crate são `docs/specs/SPEC-001` a `SPEC-003`.
+Mandu, bloco embutido) estão na SPEC-002 do ecossistema; os contratos
+desta crate são os documentos de marco em `docs/dev/`.
 
 ```rust
 use joaju_planilhas::{Esquema, TabelaCsv};
@@ -63,3 +63,6 @@ assert_eq!((erros[0].linha, erros[0].coluna), (2, 1));
 ```
 
 Licença Apache-2.0.
+
+Orgulhosamente produzido por uma [travesti latina](https://travesti.2lp.in/pt/) 🏳️‍⚧️ :)
+Joaju Planilhas v0.1.0-dev.4 • por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [Apache-2.0](LICENSE)

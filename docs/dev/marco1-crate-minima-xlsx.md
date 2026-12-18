@@ -1,8 +1,10 @@
-# SPEC-001 — Marco 1: crate mínima de planilhas (XLSX)
+# Marco 1: crate mínima de planilhas (XLSX)
 
 - Status: implementada no marco 1 (ticket #1, guarda-chuva lumen/joaju#97)
 - Data: 2026-12-12
 - Origem: SPEC-002 e ADR-005 do ecossistema de arquivos Tulipa
+- Documento vivo migrado de `docs/specs/SPEC-001-marco1-crate-minima.md`
+  no ticket #11 (GOSPLAN-005); conteúdo preservado.
 
 ## Objetivo
 

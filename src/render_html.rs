@@ -1,5 +1,5 @@
 //! Render HTML estático da planilha para exibição na borda
-//! (SPEC-004, fuxico#67): fragmento com abas e valores formatados
+//! (docs/dev/render-html-e-cli.md, fuxico#67): fragmento com abas e valores formatados
 //! pt-BR, escape de todo conteúdo e limites com aviso de
 //! truncamento. Planilha compartilhada é conteúdo de terceiro.
 

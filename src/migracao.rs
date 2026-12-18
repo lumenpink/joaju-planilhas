@@ -1,4 +1,4 @@
-//! Migração do Google Sheets (SPEC-003 desta crate, joaju#99): nome de
+//! Migração do Google Sheets (docs/dev/migracao-google-sheets.md, joaju#99): nome de
 //! aba inválido no Excel vira nome válido com mapa registrado, range
 //! aberto (`B2:B`) e range além dos dados são limitados ao tamanho real
 //! da aba — nunca a um número gigante fixo — e os valores calculados são

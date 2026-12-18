@@ -1,4 +1,4 @@
-//! SPEC-004: render HTML estático para a borda (fuxico#67).
+//! Render HTML estático para a borda (docs/dev/render-html-e-cli.md, fuxico#67).
 //! Escape de conteúdo de terceiro, valores pt-BR agrupados,
 //! truncamento com aviso e CLI por stdin.
 
